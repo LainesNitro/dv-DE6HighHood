@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DE6HighHood", "DE6HighHood\DE6HighHood.csproj", "{4AE1CCC6-C044-E3D6-AF65-EAE4EED0D7D6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DE6HighHood.Unity", "DE6HighHood.Unity\DE6HighHood.Unity.csproj", "{E0CF4C8A-4B35-462A-9DB1-E3A4EAB32EDE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4AE1CCC6-C044-E3D6-AF65-EAE4EED0D7D6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4AE1CCC6-C044-E3D6-AF65-EAE4EED0D7D6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4AE1CCC6-C044-E3D6-AF65-EAE4EED0D7D6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4AE1CCC6-C044-E3D6-AF65-EAE4EED0D7D6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E0CF4C8A-4B35-462A-9DB1-E3A4EAB32EDE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E0CF4C8A-4B35-462A-9DB1-E3A4EAB32EDE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E0CF4C8A-4B35-462A-9DB1-E3A4EAB32EDE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E0CF4C8A-4B35-462A-9DB1-E3A4EAB32EDE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {4079050D-8383-4742-B336-CA88E979FD19}
+	EndGlobalSection
+EndGlobal

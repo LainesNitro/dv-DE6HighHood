@@ -1,0 +1,9 @@
+{
+	"Releases": [
+		{
+			"Id": "DE6HighHood",
+			"Version": "1.1.2",
+			"DownloadUrl": "https://github.com/OWNER/REPOSITORY/releases/download/TAG/FILE_NAME.zip"
+		}
+	]
+}

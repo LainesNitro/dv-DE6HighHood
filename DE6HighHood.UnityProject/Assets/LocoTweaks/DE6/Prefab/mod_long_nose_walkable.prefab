@@ -1,0 +1,123 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8321697038833991644
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2005903000611453192}
+  - component: {fileID: 5561720122998716754}
+  - component: {fileID: 8321697038833991647}
+  - component: {fileID: 8645935467548980215}
+  m_Layer: 0
+  m_Name: mod_long_nose_walkable
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2005903000611453192
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8321697038833991644}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5561720122998716754
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8321697038833991644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -18368346, guid: b6e5ff4f80d0a724dbfb41cb3875a6bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Position: {x: 0, y: 0, z: -0.9}
+  Rotation: {x: 0, y: 0, z: 0}
+  Scale: {x: 1, y: 1, z: 1}
+  Relative: 1
+  TransformPaths:
+  - '[cab]'
+--- !u!114 &8321697038833991647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8321697038833991644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -18368346, guid: b6e5ff4f80d0a724dbfb41cb3875a6bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Position: {x: 0, y: 0, z: -0.9}
+  Rotation: {x: 0, y: 0, z: 0}
+  Scale: {x: 1, y: 1, z: 1}
+  Relative: 1
+  TransformPaths:
+  - '[walkable]/[old]/Cube (190)'
+  - '[walkable]/[old]/Cube (184)'
+  - '[walkable]/[old]/Cube (187)'
+  - '[walkable]/[old]/Cube (167)-window'
+  - '[walkable]/[old]/Cube (168)'
+  - '[walkable]/[old]/Cube (166)-window'
+  - '[walkable]/[old]/Cube (170)'
+  - '[walkable]/[old]/Cube (53)'
+  - '[walkable]/[old]/Cube (173)-window'
+  - '[walkable]/[old]/Cube (167)'
+  - '[walkable]/[old]/Cube (172)'
+  - '[walkable]/[old]/Cube (171)'
+  - '[walkable]/[old]/Cube (181)'
+  - '[walkable]/[old]/Cube (165)'
+  - '[walkable]/[old]/Cube (131)'
+  - '[walkable]/[old]/Cube (162)'
+  - '[walkable]/[old]/Cube (161)'
+  - '[walkable]/[old]/Cube (160)'
+  - '[walkable]/[old]/Cube (154)'
+  - '[walkable]/[old]/Cube (157)'
+  - '[walkable]/[old]/Cube (159)'
+  - '[walkable]/[old]/Cube (158)'
+  - '[walkable]/[old]/Cube (153)'
+  - '[walkable]/[old]/Cube (197)'
+  - '[walkable]/[old]/Cube (196)'
+  - '[walkable]/[old]/Cube (196)'
+  - '[walkable]/[old]/Cube (169)'
+  - '[walkable]/[old]/Cube (149)'
+  - '[walkable]/[old]/Cube (130)'
+  - '[walkable]/[old]/Cube (198)'
+  - '[walkable]/[old]/Cube (199)'
+  - '[walkable]/[old]/Cube (200)'
+  - '[walkable]/[old]/Cube (201)'
+  - '[walkable]/[old]/Cube (202)'
+  - '[walkable]/[old]/Cube (203)'
+  - '[walkable]/[old]/Cube (204)'
+  - '[walkable]/[old]/Capsule (61)'
+  - '[walkable]/[old]/Cube (60)'
+  - '[walkable]/Windows'
+--- !u!114 &8645935467548980215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8321697038833991644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -805236176, guid: b6e5ff4f80d0a724dbfb41cb3875a6bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  TransformPaths:
+  - LocoDE6_ExternalInteractables(Clone)/HandbrakeSmall (1)
