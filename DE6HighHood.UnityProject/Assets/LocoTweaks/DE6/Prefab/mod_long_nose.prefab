@@ -592,6 +592,7 @@ MonoBehaviour:
   - '[collision]/Cube (3)'
   - '[internal area]'
   - '[cab lights]'
+  - '[tm blow anchor]'
 --- !u!114 &8281106083902933504
 MonoBehaviour:
   m_ObjectHideFlags: 0

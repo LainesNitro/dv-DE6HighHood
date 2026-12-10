@@ -12,12 +12,57 @@ using CarChanger.Common;
 
 namespace DE6HighHood;
 
-[EnableReloading]
 public static class Main
 {
 	public static UnityModManager.ModEntry? Instance;
 
 	public static string liveryID = "LocoDE6";
+
+	public static Vector3 offset = new(-0.68f, 1.28f, -5.745f);
+
+	public static string[] interiorTransformPaths = [
+			"LeftColumn/BrakePipe",
+			"LeftColumn/BrakeCylinder",
+			"LeftColumn/BrakeMainReservoir",
+			"LeftColumn/Horn",
+			"LeftColumn/BrakeTrain",
+			"LeftColumn/Sand",
+			"LeftColumn/Sander",
+			"LeftColumn/BrakeIndependent",
+			"LeftColumn/BrakeIsolationValveInterior",
+			"RightColumn/Tachometer",
+			"RightColumn/TMTemperature",
+			"RightColumn/Ammeter",
+			"RightColumn/Speedometer",
+			"RightColumn/Fuel",
+			"RightColumn/Oil",
+			"RightColumn/Bell",
+			"RightColumn/HeadlightsFront",
+			"RightColumn/HeadlightsRear",
+			"RightColumn/Wipers",
+			"RightColumn/Throttle",
+			"RightColumn/TMOffline",
+			"RightColumn/Wheelslip",
+			"RightColumn/BrakeDynamic",
+			"RightColumn/FuelCutoff",
+			"RightColumn/Reverser",
+			"RightColumn/CabFan",
+			"RightColumn/CabLights",
+			"RightColumn/DashLights",
+			"RearPanel/BreakerDoor",
+			"RearPanel/BreakerStarter",
+			"RearPanel/BreakerTM",
+			"RearPanel/BreakerElectrics"
+			];
+
+	public static string[] interactablesTransformPaths = [
+			"DoorsWindows/DoorR",
+			"DoorsWindows/DoorF",
+			"DoorsWindows/WindowSlideLR",
+			"DoorsWindows/WindowSlideRR",
+			"DoorsWindows/WindowSlideLF",
+			"DoorsWindows/WindowSlideRF"
+			];
 
 	public static bool Load(UnityModManager.ModEntry modEntry)
 	{
@@ -48,8 +93,13 @@ public static class Main
 		if (mod != Instance || !active) return;
 
 		ConfigTextureHooks.Register();
-		ConfigCabMover.Register();
-		ConfigHandbrakeMover.Register();
+		new ConfigColliderLogic("LocoDE6", "LongNose");
+		new ConfigColliderLogic("LocoDE6", "HighHood");
+		new ConfigControlMover("LocoDE6", "LongNose", new Vector3(0f, 0f, -0.9f), interiorTransformPaths, interactablesTransformPaths);
+		new ConfigControlMover("LocoDE6", "HighHood", new Vector3(0f, 0f, -0.9f), interiorTransformPaths, interactablesTransformPaths);
+		new ConfigControlMover("LocoDE6", "LongNose", new Vector3(-0.68f, 1.28f, -5.745f), [], ["HandbrakeSmall"]);
+		new ConfigControlMover("LocoDE6", "HighHood", new Vector3(-0.68f, 1.28f, -5.745f), [], ["HandbrakeSmall"]);
+		new ConfigControlMover("LocoDE6", "RearHandbrake", new Vector3(-0.68f, 1.28f, -5.745f), [], ["HandbrakeSmall"]);
 	}
 
 	public static void Log(string message)

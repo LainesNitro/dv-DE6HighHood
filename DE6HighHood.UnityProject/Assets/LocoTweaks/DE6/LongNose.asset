@@ -31,7 +31,8 @@ MonoBehaviour:
   CollisionCollider: {fileID: 0}
   WalkableCollider: {fileID: 8321697038833991644, guid: e9817cc21f69dd2409a09940a5f18395,
     type: 3}
-  ItemsCollider: {fileID: 0}
+  ItemsCollider: {fileID: 2649366641571697882, guid: cf69ba49b39c605449f84be0c092b1b8,
+    type: 3}
   InteriorPrefab: {fileID: 3047113704482680851, guid: 3bd4dc9dbf1b6c34a9d5e9135c1b41ac,
     type: 3}
   InteriorPrefabExploded: {fileID: 0}

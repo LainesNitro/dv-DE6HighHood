@@ -32,7 +32,6 @@
 
 	<ItemGroup>
 		<Publicize Include="Assembly-CSharp" IncludeCompilerGeneratedMembers="false" />
-		<Publicize Include="CarChanger.Game" IncludeCompilerGeneratedMembers="false" />
 	</ItemGroup>
 
 	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
