@@ -38,7 +38,8 @@ MonoBehaviour:
   InteriorPrefabExploded: {fileID: 0}
   HideOriginalInterior: 0
   PreventInteriorHiding: 0
-  InteriorLODPrefab: {fileID: 0}
+  InteriorLODPrefab: {fileID: 6374575682367633605, guid: 445b06c9f2541dd4aa8a8792ecbb55b4,
+    type: 3}
   HideOriginalInteriorLOD: 0
   PreventInteriorLODHiding: 0
   UseCustomBogies: 0

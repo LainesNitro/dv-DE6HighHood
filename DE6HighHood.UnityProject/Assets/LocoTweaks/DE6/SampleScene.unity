@@ -397,3 +397,72 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cf69ba49b39c605449f84be0c092b1b8, type: 3}
+--- !u!1001 &8494522534557234882
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 239864464821735207, guid: 445b06c9f2541dd4aa8a8792ecbb55b4,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 239864464821735207, guid: 445b06c9f2541dd4aa8a8792ecbb55b4,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 239864464821735207, guid: 445b06c9f2541dd4aa8a8792ecbb55b4,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 239864464821735207, guid: 445b06c9f2541dd4aa8a8792ecbb55b4,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 239864464821735207, guid: 445b06c9f2541dd4aa8a8792ecbb55b4,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 239864464821735207, guid: 445b06c9f2541dd4aa8a8792ecbb55b4,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 239864464821735207, guid: 445b06c9f2541dd4aa8a8792ecbb55b4,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 239864464821735207, guid: 445b06c9f2541dd4aa8a8792ecbb55b4,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 239864464821735207, guid: 445b06c9f2541dd4aa8a8792ecbb55b4,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 239864464821735207, guid: 445b06c9f2541dd4aa8a8792ecbb55b4,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 239864464821735207, guid: 445b06c9f2541dd4aa8a8792ecbb55b4,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6374575682367633605, guid: 445b06c9f2541dd4aa8a8792ecbb55b4,
+        type: 3}
+      propertyPath: m_Name
+      value: mod_long_nose_interior_lod
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 445b06c9f2541dd4aa8a8792ecbb55b4, type: 3}

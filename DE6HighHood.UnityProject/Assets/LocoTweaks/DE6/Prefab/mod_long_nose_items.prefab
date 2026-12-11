@@ -66,6 +66,7 @@ MonoBehaviour:
   Scale: {x: 1, y: 1, z: 1}
   Relative: 1
   TransformPaths:
+  - '[items]/Windows'
   - '[GadgetMeshColliders]/Holder/[GadgetCollider][Windows]'
   - '[GadgetMeshColliders]/Holder/[GadgetCollider][Gauges Glass]'
 --- !u!1 &6564546341098014345
@@ -112,4 +113,4 @@ MeshCollider:
   serializedVersion: 4
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 9143306999203530838, guid: dc6fad8d5d326044f9260e663ace5a1f, type: 3}
+  m_Mesh: {fileID: 9143306999203530838, guid: 3833f6777840dd4439aaa18c5159624f, type: 3}
