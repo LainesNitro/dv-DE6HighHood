@@ -507,6 +507,7 @@ GameObject:
   - component: {fileID: 4617745656721083224}
   - component: {fileID: 4787563464166141171}
   - component: {fileID: 8281106083902933504}
+  - component: {fileID: 3162339173097680210}
   m_Layer: 0
   m_Name: mod_long_nose
   m_TagString: Untagged
@@ -536,6 +537,8 @@ Transform:
   - {fileID: 8813349810560146382}
   - {fileID: 3224759592557614934}
   - {fileID: 7951476930931905783}
+  - {fileID: 5613243551200062230}
+  - {fileID: 7916253064595307167}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -611,6 +614,21 @@ MonoBehaviour:
   Relative: 1
   TransformPaths:
   - LocoDE6_Body/Body/diesel_body_LOD0(Clone)/de6_fan_1
+--- !u!114 &3162339173097680210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2465050936563216173}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -233113509, guid: b6e5ff4f80d0a724dbfb41cb3875a6bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionMeshes:
+  - {fileID: 3928687814179911667}
+  DrillDisableMeshes: []
 --- !u!1 &2802133520285711344
 GameObject:
   m_ObjectHideFlags: 0
@@ -908,6 +926,36 @@ MonoBehaviour:
   UseForPaint: 0
   Area: 0
   Paints: []
+--- !u!1 &4017008308220408720
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7916253064595307167}
+  m_Layer: 0
+  m_Name: '[drilling disablers]'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7916253064595307167
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4017008308220408720}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 4243509755595344041}
+  m_RootOrder: 12
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5263965392454997955
 GameObject:
   m_ObjectHideFlags: 0
@@ -1205,3 +1253,73 @@ MonoBehaviour:
   UseForPaint: 0
   Area: 0
   Paints: []
+--- !u!1 &6501099780719349317
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6733694901822494954}
+  - component: {fileID: 3928687814179911667}
+  m_Layer: 0
+  m_Name: de6_body_items_collider_BAKED
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6733694901822494954
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6501099780719349317}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 5613243551200062230}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &3928687814179911667
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6501099780719349317}
+  m_Mesh: {fileID: 9143306999203530838, guid: dc6fad8d5d326044f9260e663ace5a1f, type: 3}
+--- !u!1 &6848123579963145443
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5613243551200062230}
+  m_Layer: 0
+  m_Name: '[gadget mesh colliders]'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5613243551200062230
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6848123579963145443}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 6733694901822494954}
+  m_Father: {fileID: 4243509755595344041}
+  m_RootOrder: 11
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

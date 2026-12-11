@@ -1,14 +1,11 @@
+using HarmonyLib;
 using System;
 using System.Collections.Generic;
-using System.Reflection;
+using System.ComponentModel;
 using System.Linq;
-using DV.ThingTypes;
-using DV.ThingTypes.TransitionHelpers;
-using UnityModManagerNet;
+using System.Reflection;
 using UnityEngine;
-using HarmonyLib;
-using CarChanger.Game;
-using CarChanger.Common;
+using UnityModManagerNet;
 
 namespace DE6HighHood;
 
@@ -17,8 +14,6 @@ public static class Main
 	public static UnityModManager.ModEntry? Instance;
 
 	public static string liveryID = "LocoDE6";
-
-	public static Vector3 offset = new(-0.68f, 1.28f, -5.745f);
 
 	public static string[] interiorTransformPaths = [
 			"LeftColumn/BrakePipe",

@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2488968179676131535}
   - component: {fileID: 8444627100232706370}
+  - component: {fileID: 574902304213562248}
   m_Layer: 0
   m_Name: mod_long_nose_items
   m_TagString: Untagged
@@ -46,6 +47,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   TransformPaths:
   - '[items]/MeshCollider'
+  - '[GadgetMeshColliders]/Holder/[GadgetCollider][MeshCollider]'
+  - '[GadgetMeshColliders]/Holder/[GadgetCollider][Headlight Glass]'
+--- !u!114 &574902304213562248
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2649366641571697882}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -18368346, guid: b6e5ff4f80d0a724dbfb41cb3875a6bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Position: {x: 0, y: 0, z: -0.9}
+  Rotation: {x: 0, y: 0, z: 0}
+  Scale: {x: 1, y: 1, z: 1}
+  Relative: 1
+  TransformPaths:
+  - '[GadgetMeshColliders]/Holder/[GadgetCollider][Windows]'
+  - '[GadgetMeshColliders]/Holder/[GadgetCollider][Gauges Glass]'
 --- !u!1 &6564546341098014345
 GameObject:
   m_ObjectHideFlags: 0

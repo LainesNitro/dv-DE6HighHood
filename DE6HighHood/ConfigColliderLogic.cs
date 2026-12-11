@@ -1,13 +1,16 @@
 using CarChanger.Common;
 using CarChanger.Common.Components;
 using CarChanger.Game;
+using DV.Customization;
 using DV.ThingTypes;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.Design;
 using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 using UnityEngine;
 using UnityModManagerNet;
 
@@ -17,7 +20,7 @@ public class ConfigColliderLogic
 {
 	private const string MeshWalkablePath = "[walkable]/MeshCollider";
 	private const string OldWalkablePath = "[walkable]/[old]";
-
+	
 	TrainCarLivery livery = null!;
 	ModelConfig config = null!;
 	
@@ -43,28 +46,11 @@ public class ConfigColliderLogic
 		
 	}
 
-	/*public static void Register()
-	{
-		TrainCarLivery livery = Helpers.IdToLivery(Main.liveryID);
-		
-		if (ChangeManager.TryGetConfig(livery, configID, out var config))
-		{
-			config.OnConfigApplied += OnConfigApplied;
-			config.OnConfigUnapplied += OnConfigUnapplied;
-
-			//config.OnInteriorApplied += OnInteriorApplied;
-			//config.OnInteriorUnapplied += OnInteriorUnapplied;
-
-			//config.OnInteractablesApplied += OnInteractablesApplied;
-			//config.OnInteractablesUnapplied += OnInteractablesUnapplied;
-		}
-	}*/
-
 	private static void OnConfigApplied(ModelConfig config, GameObject car)
 	{
 		TrainCar trainCar = TrainCar.Resolve(car);
 		Transform interior = trainCar.interior;
-		
+
 		if (interior == null)
 		{
 			Main.Error("Interior root missing!");
@@ -72,6 +58,26 @@ public class ConfigColliderLogic
 		}
 
 		SetOldWalkable(interior, true);
+
+		if (!car.TryGetComponent<DV.Customization.CustomizationPlacementMeshes>(out var comp))
+		{
+			return;
+		}
+
+		Transform holder = comp.FindRoot(trainCar).holderTransform;
+
+		foreach (GameObject child in holder.AllChildGOs())
+		{
+			// Disable duplicated Headlight Glass and all LMS generated colliders
+			if (child.name == "[GadgetCollider][Headlight Glass]"
+				|| child.name.StartsWith("[LMSGadgetMeshCollider]", StringComparison.Ordinal))
+			{
+				child.SetActive(false);
+			}
+		}
+
+	//	AccessTools.Method("CarChanger.Game.ComponentProcessor:ProcessCustomizationMeshes")
+	//		.Invoke(null, [interior.Find("[items]").gameObject]);
 	}
 	private static void OnConfigUnapplied(ModelConfig config, GameObject car)
 	{
@@ -110,7 +116,6 @@ public class ConfigColliderLogic
 		oldWalkable.gameObject.SetActive(active);
 		meshWalkable.gameObject.SetActive(!active);
 	}
-
 	private static bool AreBuffersDisabled()
 	{
 		var entry = UnityModManager.modEntries.FirstOrDefault(mod => mod.Info.Id == "ZCouplers");
