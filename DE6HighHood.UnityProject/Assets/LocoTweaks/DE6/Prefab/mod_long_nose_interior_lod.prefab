@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8841740486181200851}
   - component: {fileID: 4812893112834847317}
   - component: {fileID: 2513092320626087855}
+  - component: {fileID: 414509416665862341}
   m_Layer: 0
   m_Name: mod_long_nose_interior_lod
   m_TagString: Untagged
@@ -91,15 +92,35 @@ LODGroup:
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
   m_LODs:
-  - screenRelativeHeight: 0.75382835
+  - screenRelativeHeight: 0.6225986
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 8370494622426579877}
-  - screenRelativeHeight: 0.099659674
+  - screenRelativeHeight: 0.08368407
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 4885856707018224378}
   m_Enabled: 1
+--- !u!114 &414509416665862341
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6374575682367633605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1284652524, guid: b6e5ff4f80d0a724dbfb41cb3875a6bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Material: {fileID: 0}
+  DefaultMaterial: 501
+  MaterialObjectPath: 
+  FromInterior: 0
+  GenerateExplodedMaterialProcedurally: 0
+  AffectedGameObjects:
+  - {fileID: 8009938852143850096}
+  - {fileID: 6399316801454887727}
 --- !u!1 &6399316801454887727
 GameObject:
   m_ObjectHideFlags: 0
