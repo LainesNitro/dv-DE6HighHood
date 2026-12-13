@@ -786,7 +786,7 @@ GameObject:
   - component: {fileID: 7950132596575187294}
   - component: {fileID: 4684367732056592248}
   m_Layer: 0
-  m_Name: mod_long_nose
+  m_Name: long_nose
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -829,7 +829,7 @@ LODGroup:
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
   m_LODs:
-  - screenRelativeHeight: 0.66724133
+  - screenRelativeHeight: 0.6612212
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 4756686412330572589}
@@ -843,7 +843,7 @@ LODGroup:
     - renderer: {fileID: 3905611477171460506}
     - renderer: {fileID: 7438656687743899086}
     - renderer: {fileID: 9112409928629216473}
-  - screenRelativeHeight: 0.37084186
+  - screenRelativeHeight: 0.38015994
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 6591635522276558276}

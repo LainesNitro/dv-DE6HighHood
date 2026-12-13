@@ -210,7 +210,7 @@ GameObject:
   - component: {fileID: 7777397494098883321}
   - component: {fileID: 1721437609857939547}
   m_Layer: 0
-  m_Name: mod_dual_controls
+  m_Name: dual_controls
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

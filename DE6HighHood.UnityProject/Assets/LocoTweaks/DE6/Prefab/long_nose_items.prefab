@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8444627100232706370}
   - component: {fileID: 574902304213562248}
   m_Layer: 0
-  m_Name: mod_long_nose_items
+  m_Name: long_nose_items
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

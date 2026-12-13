@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 2513092320626087855}
   - component: {fileID: 414509416665862341}
   m_Layer: 0
-  m_Name: mod_long_nose_interior_lod
+  m_Name: long_nose_interior_lod
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -92,7 +92,7 @@ LODGroup:
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
   m_LODs:
-  - screenRelativeHeight: 0.6225986
+  - screenRelativeHeight: 0.63036114
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 8370494622426579877}

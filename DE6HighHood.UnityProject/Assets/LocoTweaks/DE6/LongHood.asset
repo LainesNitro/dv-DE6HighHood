@@ -10,19 +10,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 1029736549, guid: b6e5ff4f80d0a724dbfb41cb3875a6bf, type: 3}
-  m_Name: FlushCab
+  m_Name: LongHood
   m_EditorClassIdentifier: 
-  ModificationId: FlushCab
+  ModificationId: LongHood
   ModificationName:
     Items:
     - Language: 0
-      Value: High Hood (Flush Cab)
+      Value: Long Hood
   IncompatibleModifications:
-  - HighShortHood
+  - RearHandbrake
   ForcePrefabReloadOnApply: 0
   _jsonName: "{\r\n  \"Items\": [\r\n    {\r\n      \"Language\": 0,\r\n      \"Value\":
-    \"High Hood (Flush Cab)\"\r\n    }\r\n  ]\r\n}"
-  BodyPrefab: {fileID: 2362757860923092386, guid: e440ece8f2ae7f648865cd977700cf9c,
+    \"Long Hood\"\r\n    }\r\n  ]\r\n}"
+  BodyPrefab: {fileID: 2465050936563216173, guid: e0ecb29edbd5a20409967900ee458cec,
     type: 3}
   HideOriginalBody: 0
   PreventBodyHiding: 0
@@ -30,16 +30,17 @@ MonoBehaviour:
   CustomBuffer: {fileID: 0}
   CustomBufferMaterial: {fileID: 0}
   CollisionCollider: {fileID: 0}
-  WalkableCollider: {fileID: 6265676158814695926, guid: c9ac665e1de1ea0448588b0993a7a305,
+  WalkableCollider: {fileID: 8321697038833991644, guid: e9817cc21f69dd2409a09940a5f18395,
     type: 3}
-  ItemsCollider: {fileID: 6398056776923283236, guid: c188c24d8730de34aa01f8003464cb84,
+  ItemsCollider: {fileID: 2649366641571697882, guid: cf69ba49b39c605449f84be0c092b1b8,
     type: 3}
-  InteriorPrefab: {fileID: 3048979634104750009, guid: 01f2b165ed67c17448950e47e7afcc81,
+  InteriorPrefab: {fileID: 3047113704482680851, guid: 3bd4dc9dbf1b6c34a9d5e9135c1b41ac,
     type: 3}
-  InteriorPrefabExploded: {fileID: 0}
+  InteriorPrefabExploded: {fileID: 8271993183406392535, guid: b695646738e969f468e864f066ed03a9,
+    type: 3}
   HideOriginalInterior: 0
   PreventInteriorHiding: 0
-  InteriorLODPrefab: {fileID: 958882137053368906, guid: 395baa67c9d11a5499868d2f7527bb75,
+  InteriorLODPrefab: {fileID: 6374575682367633605, guid: 445b06c9f2541dd4aa8a8792ecbb55b4,
     type: 3}
   HideOriginalInteriorLOD: 0
   PreventInteriorLODHiding: 0
@@ -60,16 +61,15 @@ MonoBehaviour:
   HideOriginalCabDoors: 0
   UseCustomFrontHeadlights: 1
   FrontSettings:
-    WhiteMesh: {fileID: -8395606374869420959, guid: 078ef156fc570b144b8b9ebe009228c4,
+    WhiteMesh: {fileID: 6482590747898582896, guid: dc8e5c5283f21e24c957f78374dda88a,
       type: 3}
-    RedMesh: {fileID: 3932470546520800111, guid: 078ef156fc570b144b8b9ebe009228c4,
-      type: 3}
-    HighBeamPosition: {x: 0, y: 3.6, z: 8.925}
+    RedMesh: {fileID: 0}
+    HighBeamPosition: {x: 0, y: 3.6, z: 8.025}
     LowBeamPosition: {x: 0, y: 1.99, z: 8.925}
-    TopGlarePosition: {x: 0, y: 3.449, z: 8.42}
+    TopGlarePosition: {x: 0, y: 3.759, z: 6.322}
     LeftGlarePosition: {x: -0.6184, y: 2.0064, z: 8.41}
     RightGlarePosition: {x: 0.6184, y: 2.0064, z: 8.41}
-    RedGlarePosition: {x: 0, y: 3.121, z: 8.42}
+    RedGlarePosition: {x: 0, y: 2.833, z: 8.529}
   _resetFrontButton: 0
   UseCustomRearHeadlights: 0
   RearSettings:
@@ -84,38 +84,35 @@ MonoBehaviour:
   _resetRearButton: 0
   BlockedRegions: 0
   _frontHeadlights: "{\r\n  \"HighBeamPosition\": {\r\n    \"x\": 0.0,\r\n    \"y\":
-    3.6,\r\n    \"z\": 8.925,\r\n    \"normalized\": {\r\n      \"x\": 0.0,\r\n     
-    \"y\": 0.374076456,\r\n      \"z\": 0.9273979,\r\n      \"magnitude\": 1.0,\r\n     
-    \"sqrMagnitude\": 1.00000012\r\n    },\r\n    \"magnitude\": 9.623701,\r\n   
-    \"sqrMagnitude\": 92.61563\r\n  },\r\n  \"LowBeamPosition\": {\r\n    \"x\":
-    0.0,\r\n    \"y\": 1.99,\r\n    \"z\": 8.925,\r\n    \"normalized\": {\r\n     
-    \"x\": 0.0,\r\n      \"y\": 0.217625141,\r\n      \"z\": 0.9760324,\r\n     
-    \"normalized\": {\r\n        \"x\": 0.0,\r\n        \"y\": 0.217625156,\r\n       
-    \"z\": 0.976032436,\r\n        \"magnitude\": 1.0,\r\n        \"sqrMagnitude\":
-    1.0\r\n      },\r\n      \"magnitude\": 0.99999994,\r\n      \"sqrMagnitude\":
-    0.9999999\r\n    },\r\n    \"magnitude\": 9.144164,\r\n    \"sqrMagnitude\":
-    83.61573\r\n  },\r\n  \"TopGlarePosition\": {\r\n    \"x\": 0.0,\r\n    \"y\":
-    3.449,\r\n    \"z\": 8.42,\r\n    \"normalized\": {\r\n      \"x\": 0.0,\r\n     
-    \"y\": 0.379052162,\r\n      \"z\": 0.9253753,\r\n      \"magnitude\": 1.0,\r\n     
-    \"sqrMagnitude\": 0.99999994\r\n    },\r\n    \"magnitude\": 9.099011,\r\n   
-    \"sqrMagnitude\": 82.792\r\n  },\r\n  \"LeftGlarePosition\": {\r\n    \"x\":
-    -0.6184,\r\n    \"y\": 2.0064,\r\n    \"z\": 8.41,\r\n    \"normalized\": {\r\n     
-    \"x\": -0.07134195,\r\n      \"y\": 0.23146911,\r\n      \"z\": 0.970222831,\r\n     
+    3.6,\r\n    \"z\": 8.025,\r\n    \"normalized\": {\r\n      \"x\": 0.0,\r\n     
+    \"y\": 0.409300745,\r\n      \"z\": 0.91239953,\r\n      \"magnitude\": 1.0,\r\n     
+    \"sqrMagnitude\": 1.0\r\n    },\r\n    \"magnitude\": 8.795488,\r\n    \"sqrMagnitude\":
+    77.36062\r\n  },\r\n  \"LowBeamPosition\": {\r\n    \"x\": 0.0,\r\n    \"y\":
+    1.99,\r\n    \"z\": 8.925,\r\n    \"normalized\": {\r\n      \"x\": 0.0,\r\n     
+    \"y\": 0.217625141,\r\n      \"z\": 0.9760324,\r\n      \"normalized\": {\r\n       
+    \"x\": 0.0,\r\n        \"y\": 0.217625156,\r\n        \"z\": 0.976032436,\r\n       
+    \"magnitude\": 1.0,\r\n        \"sqrMagnitude\": 1.0\r\n      },\r\n      \"magnitude\":
+    0.99999994,\r\n      \"sqrMagnitude\": 0.9999999\r\n    },\r\n    \"magnitude\":
+    9.144164,\r\n    \"sqrMagnitude\": 83.61573\r\n  },\r\n  \"TopGlarePosition\":
+    {\r\n    \"x\": 0.0,\r\n    \"y\": 3.759,\r\n    \"z\": 6.322,\r\n    \"normalized\":
+    {\r\n      \"x\": 0.0,\r\n      \"y\": 0.5110727,\r\n      \"z\": 0.8595375,\r\n     
+    \"magnitude\": 1.0,\r\n      \"sqrMagnitude\": 1.0\r\n    },\r\n    \"magnitude\":
+    7.35511827,\r\n    \"sqrMagnitude\": 54.0977669\r\n  },\r\n  \"LeftGlarePosition\":
+    {\r\n    \"x\": -0.6184,\r\n    \"y\": 2.0064,\r\n    \"z\": 8.41,\r\n    \"normalized\":
+    {\r\n      \"x\": -0.07134195,\r\n      \"y\": 0.23146911,\r\n      \"z\": 0.970222831,\r\n     
     \"magnitude\": 1.0,\r\n      \"sqrMagnitude\": 0.99999994\r\n    },\r\n    \"magnitude\":
     8.668112,\r\n    \"sqrMagnitude\": 75.1361542\r\n  },\r\n  \"RightGlarePosition\":
     {\r\n    \"x\": 0.6184,\r\n    \"y\": 2.0064,\r\n    \"z\": 8.41,\r\n    \"normalized\":
     {\r\n      \"x\": 0.07134195,\r\n      \"y\": 0.23146911,\r\n      \"z\": 0.970222831,\r\n     
     \"magnitude\": 1.0,\r\n      \"sqrMagnitude\": 0.99999994\r\n    },\r\n    \"magnitude\":
     8.668112,\r\n    \"sqrMagnitude\": 75.1361542\r\n  },\r\n  \"RedGlarePosition\":
-    {\r\n    \"x\": 0.0,\r\n    \"y\": 3.121,\r\n    \"z\": 8.42,\r\n    \"normalized\":
-    {\r\n      \"x\": 0.0,\r\n      \"y\": 0.347557366,\r\n      \"z\": 0.9376588,\r\n     
-    \"normalized\": {\r\n        \"x\": 0.0,\r\n        \"y\": 0.347557336,\r\n       
-    \"z\": 0.937658668,\r\n        \"normalized\": {\r\n          \"x\": 0.0,\r\n         
-    \"y\": 0.347557366,\r\n          \"z\": 0.9376587,\r\n          \"magnitude\":
-    1.0,\r\n          \"sqrMagnitude\": 1.0\r\n        },\r\n        \"magnitude\":
-    0.99999994,\r\n        \"sqrMagnitude\": 0.9999999\r\n      },\r\n      \"magnitude\":
-    1.00000012,\r\n      \"sqrMagnitude\": 1.00000012\r\n    },\r\n    \"magnitude\":
-    8.979813,\r\n    \"sqrMagnitude\": 80.63704\r\n  }\r\n}"
+    {\r\n    \"x\": 0.0,\r\n    \"y\": 2.833,\r\n    \"z\": 8.529,\r\n    \"normalized\":
+    {\r\n      \"x\": 0.0,\r\n      \"y\": 0.315226138,\r\n      \"z\": 0.9490165,\r\n     
+    \"normalized\": {\r\n        \"x\": 0.0,\r\n        \"y\": 0.315226167,\r\n       
+    \"z\": 0.9490166,\r\n        \"magnitude\": 1.0,\r\n        \"sqrMagnitude\":
+    1.0\r\n      },\r\n      \"magnitude\": 0.99999994,\r\n      \"sqrMagnitude\":
+    0.9999999\r\n    },\r\n    \"magnitude\": 8.987199,\r\n    \"sqrMagnitude\":
+    80.76974\r\n  }\r\n}"
   _rearHeadlights: "{\r\n  \"HighBeamPosition\": {\r\n    \"x\": 0.0,\r\n    \"y\":
     3.6,\r\n    \"z\": -8.914,\r\n    \"normalized\": {\r\n      \"x\": 0.0,\r\n     
     \"y\": 0.374473363,\r\n      \"z\": -0.92723763,\r\n      \"normalized\": {\r\n       
@@ -151,7 +148,7 @@ MonoBehaviour:
     \"magnitude\": 1.0,\r\n        \"sqrMagnitude\": 1.0\r\n      },\r\n      \"magnitude\":
     0.99999994,\r\n      \"sqrMagnitude\": 0.9999999\r\n    },\r\n    \"magnitude\":
     8.886115,\r\n    \"sqrMagnitude\": 78.9630356\r\n  }\r\n}"
-  _fw: {fileID: -8395606374869420959, guid: 078ef156fc570b144b8b9ebe009228c4, type: 3}
-  _fr: {fileID: 3932470546520800111, guid: 078ef156fc570b144b8b9ebe009228c4, type: 3}
+  _fw: {fileID: 6482590747898582896, guid: dc8e5c5283f21e24c957f78374dda88a, type: 3}
+  _fr: {fileID: 0}
   _rw: {fileID: 0}
   _rr: {fileID: 0}

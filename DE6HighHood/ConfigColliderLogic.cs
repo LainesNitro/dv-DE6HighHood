@@ -1,11 +1,7 @@
 using CarChanger.Common;
-using CarChanger.Common.Components;
 using CarChanger.Game;
-using DV.Customization;
 using DV.ThingTypes;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel.Design;
 using System.Linq;
 using System.Reflection;
 using System.Text;
@@ -37,13 +33,6 @@ public class ConfigColliderLogic
 		this.config = config;
 		config.OnConfigApplied += OnConfigApplied;
 		config.OnConfigUnapplied += OnConfigUnapplied;
-
-		//config.OnInteriorApplied += OnInteriorApplied;
-		//config.OnInteriorUnapplied += OnInteriorUnapplied;
-
-		//config.OnInteractablesApplied += OnInteractablesApplied;
-		//config.OnInteractablesUnapplied += OnInteractablesUnapplied;
-		
 	}
 
 	private static void OnConfigApplied(ModelConfig config, GameObject car)
@@ -75,10 +64,8 @@ public class ConfigColliderLogic
 				child.SetActive(false);
 			}
 		}
-
-	//	AccessTools.Method("CarChanger.Game.ComponentProcessor:ProcessCustomizationMeshes")
-	//		.Invoke(null, [interior.Find("[items]").gameObject]);
 	}
+
 	private static void OnConfigUnapplied(ModelConfig config, GameObject car)
 	{
 		TrainCar trainCar = TrainCar.Resolve(car);

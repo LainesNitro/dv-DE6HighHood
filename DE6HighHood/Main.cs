@@ -92,13 +92,24 @@ public static class Main
 		{
 			ConfigTextureHooks.Register();
 		}
-		new ConfigColliderLogic("LocoDE6", "LongNose");
+		new ConfigColliderLogic("LocoDE6", "LongHood");
 		new ConfigColliderLogic("LocoDE6", "HighHood");
-		new ConfigControlMover("LocoDE6", "LongNose", new Vector3(0f, 0f, -0.9f), interiorTransformPaths, interactablesTransformPaths);
-		new ConfigControlMover("LocoDE6", "HighHood", new Vector3(0f, 0f, -0.9f), interiorTransformPaths, interactablesTransformPaths);
-		new ConfigControlMover("LocoDE6", "LongNose", new Vector3(-0.68f, 1.28f, -5.745f), [], ["HandbrakeSmall"]);
-		new ConfigControlMover("LocoDE6", "HighHood", new Vector3(-0.68f, 1.28f, -5.745f), [], ["HandbrakeSmall"]);
-		new ConfigControlMover("LocoDE6", "RearHandbrake", new Vector3(-0.68f, 1.28f, -5.745f), [], ["HandbrakeSmall"]);
+		new ConfigControlMover("LocoDE6", "LongHood",
+			new Vector3(0f, 0f, -0.9f), interiorTransformPaths, interactablesTransformPaths);
+		new ConfigControlMover("LocoDE6", "HighHood",
+			new Vector3(0f, 0f, -0.9f), interiorTransformPaths, interactablesTransformPaths);
+		new ConfigControlMover("LocoDE6", "LongHood",
+			new Vector3(1.5f, 0.5f, 0f), [], ["HandbrakeSmall (1)"]);
+		new ConfigControlMover("LocoDE6", "LongHood",
+			new Vector3(-0.68f, 1.28f, -5.745f), [], ["HandbrakeSmall"]);
+		new ConfigControlMover("LocoDE6", "HighHood",
+			new Vector3(1.5f, 0.5f, 0f), [], ["HandbrakeSmall (1)"]);
+		new ConfigControlMover("LocoDE6", "HighHood",
+			new Vector3(-0.68f, 1.28f, -5.745f), [], ["HandbrakeSmall"]);
+		new ConfigControlMover("LocoDE6", "RearHandbrake",
+			new Vector3(1.5f, 0.5f, 0f), [], ["HandbrakeSmall (1)"]);
+		new ConfigControlMover("LocoDE6", "RearHandbrake",
+			new Vector3(-0.68f, 1.28f, -5.745f), [], ["HandbrakeSmall"]);
 	}
 
 	public static bool IsModActive(string modId)

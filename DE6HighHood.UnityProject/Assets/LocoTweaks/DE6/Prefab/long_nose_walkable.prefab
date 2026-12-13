@@ -942,7 +942,7 @@ GameObject:
   - component: {fileID: 8321697038833991647}
   - component: {fileID: 8645935467548980215}
   m_Layer: 0
-  m_Name: mod_long_nose_walkable
+  m_Name: long_nose_walkable
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1048,7 +1048,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   TransformPaths:
-  - LocoDE6_ExternalInteractables(Clone)/HandbrakeSmall (1)
   - '[walkable]/Ladders/Ladder (8)'
   - '[walkable]/Ladders/Ladder (9)'
   - '[walkable]/[old]/Cube (35)'
