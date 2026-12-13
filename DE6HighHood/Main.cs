@@ -1,3 +1,4 @@
+using CarChanger.Game;
 using HarmonyLib;
 using System;
 using System.Collections.Generic;
@@ -87,7 +88,10 @@ public static class Main
 	{
 		if (mod != Instance || !active) return;
 
-		ConfigTextureHooks.Register();
+		if (IsModActive("SkinManagerMod"))
+		{
+			ConfigTextureHooks.Register();
+		}
 		new ConfigColliderLogic("LocoDE6", "LongNose");
 		new ConfigColliderLogic("LocoDE6", "HighHood");
 		new ConfigControlMover("LocoDE6", "LongNose", new Vector3(0f, 0f, -0.9f), interiorTransformPaths, interactablesTransformPaths);
@@ -95,6 +99,11 @@ public static class Main
 		new ConfigControlMover("LocoDE6", "LongNose", new Vector3(-0.68f, 1.28f, -5.745f), [], ["HandbrakeSmall"]);
 		new ConfigControlMover("LocoDE6", "HighHood", new Vector3(-0.68f, 1.28f, -5.745f), [], ["HandbrakeSmall"]);
 		new ConfigControlMover("LocoDE6", "RearHandbrake", new Vector3(-0.68f, 1.28f, -5.745f), [], ["HandbrakeSmall"]);
+	}
+
+	public static bool IsModActive(string modId)
+	{
+		return UnityModManager.modEntries.TryFind(x => x.Info.Id == modId, out var mod) && mod.Active;
 	}
 
 	public static void Log(string message)

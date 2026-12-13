@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 3647883411119953815}
   - component: {fileID: 1061899905166325096}
+  - component: {fileID: 3233011749402200733}
+  - component: {fileID: -8703540562743981644}
   m_Layer: 0
   m_Name: mod_long_nose_interior
   m_TagString: Untagged
@@ -52,8 +54,43 @@ MonoBehaviour:
   - LocoDE6_Interior(Clone)/Cab
   - LocoDE6_Interior(Clone)/Cab(Clone)
   - LocoDE6_Interior(Clone)/Labels
-  - LocoDE6_Interior(Clone)/CabHeater
   - LocoDE6_Interior(Clone)/Gauges
+--- !u!114 &3233011749402200733
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3047113704482680851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -18368346, guid: b6e5ff4f80d0a724dbfb41cb3875a6bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Position: {x: 0, y: 0.07, z: -0.9}
+  Rotation: {x: 0, y: 0, z: 0}
+  Scale: {x: 1, y: 1, z: 1}
+  Relative: 1
+  TransformPaths:
+  - LocoDE6_Interior(Clone)/CabHeater
+--- !u!114 &-8703540562743981644
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3047113704482680851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -18368346, guid: b6e5ff4f80d0a724dbfb41cb3875a6bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Position: {x: 0, y: 0.07, z: 0}
+  Rotation: {x: 0, y: 0, z: 0}
+  Scale: {x: 1, y: 1, z: 1}
+  Relative: 1
+  TransformPaths:
+  - LocoDE6_Interior(Clone)/Labels/CabHeater
 --- !u!1 &3269399745025034711
 GameObject:
   m_ObjectHideFlags: 0

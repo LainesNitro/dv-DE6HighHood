@@ -3,6 +3,7 @@ using CarChanger.Game;
 using DV.ThingTypes;
 using SkinManagerMod;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityModManagerNet;
 
@@ -29,7 +30,7 @@ public static class ConfigTextureHooks
 		"TwinHornStock"
 	];
 
-
+	[MethodImpl(MethodImplOptions.NoInlining)]
 	public static void Register()
 	{
 		if (Main.Instance == null) return;

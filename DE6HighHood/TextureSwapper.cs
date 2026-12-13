@@ -1,11 +1,12 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
 using SkinManagerMod;
 using SMShared;
 using SMShared.Json;
+using System;
+using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 using UnityModManagerNet;
+using static UnityModManagerNet.UnityModManager;
 
 namespace DE6HighHood;
 
@@ -28,12 +29,14 @@ public static class TextureSwapper
 	private static readonly HashSet<int> ownedMaterials = [];
 
 	// Only Name and CarId are used by Skin Manager, to build its cache path.
-	private static ResourceConfigJson config = null!;
+	private static string CarId = null!;
+	private static string Name = null!;
 
 	/// <summary>Call once from your mod's Load(modEntry). Indexes the images in the mod's folder.</summary>
 	public static void Init(UnityModManager.ModEntry modEntry)
 	{
-		config = new ResourceConfigJson { CarId = Main.liveryID, Name = modEntry.Info.Id };
+		CarId = Main.liveryID;
+		Name = modEntry.Info.Id;
 
 		foreach (string path in Directory.EnumerateFiles(modEntry.Path))
 		{
@@ -115,6 +118,7 @@ public static class TextureSwapper
 		{
 			DateTime modified = File.GetLastWriteTimeUtc(path);
 			SkinTexture skinTexture;
+			ResourceConfigJson config = new ResourceConfigJson { CarId = TextureSwapper.CarId, Name = TextureSwapper.Name };
 
 			if (SkinManagerMod.Main.Settings.parallelLoading)
 			{
