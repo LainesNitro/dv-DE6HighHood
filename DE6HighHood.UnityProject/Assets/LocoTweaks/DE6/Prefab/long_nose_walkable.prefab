@@ -941,6 +941,8 @@ GameObject:
   - component: {fileID: 2005903000611453192}
   - component: {fileID: 8321697038833991647}
   - component: {fileID: 8645935467548980215}
+  - component: {fileID: 3402835363076272860}
+  - component: {fileID: 330107358674830486}
   m_Layer: 0
   m_Name: long_nose_walkable
   m_TagString: Untagged
@@ -1029,7 +1031,6 @@ MonoBehaviour:
   - '[walkable]/[old]/Capsule (61)'
   - '[walkable]/[old]/Cube (60)'
   - '[walkable]/Windows'
-  - '[cab]'
   - '[walkable]/[old]/Cube (40)'
   - '[walkable]/[old]/Cube (39)'
   - LocoDE6_Audio(Clone)/[sim] Engine/CabFan_Layered
@@ -1056,6 +1057,42 @@ MonoBehaviour:
   - '[walkable]/[old]/Cube (44)'
   - '[walkable]/[old]/Cube (45)'
   - '[walkable]/[old]/Cube (53)'
+--- !u!114 &3402835363076272860
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8321697038833991644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -18368346, guid: b6e5ff4f80d0a724dbfb41cb3875a6bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Position: {x: 0, y: 0.07, z: -0.9}
+  Rotation: {x: 0, y: 0, z: 0}
+  Scale: {x: 1, y: 1, z: 1}
+  Relative: 1
+  TransformPaths:
+  - '[cab]'
+--- !u!114 &330107358674830486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8321697038833991644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -18368346, guid: b6e5ff4f80d0a724dbfb41cb3875a6bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Position: {x: 0, y: -0.07, z: 0}
+  Rotation: {x: 0, y: 0, z: 0}
+  Scale: {x: 1, y: 1, z: 1}
+  Relative: 1
+  TransformPaths:
+  - '[cab]/collider'
 --- !u!1 &8470725091020033389
 GameObject:
   m_ObjectHideFlags: 0
