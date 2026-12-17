@@ -39,9 +39,9 @@ MonoBehaviour:
   PreventInteriorLODHiding: 0
   UseCustomBogies: 1
   WheelRadius: 0.5335
-  FrontBogie: {fileID: 581149070205882916, guid: 6bf55e2c6b6fbd143a74f76b51954081,
+  FrontBogie: {fileID: 9205537851180373228, guid: 3d6d77bed7ed9ba4b9aa4a5be08d8d53,
     type: 3}
-  RearBogie: {fileID: 3070294980569720791, guid: d3066ec6200ee4b459d7752c74cd47c9,
+  RearBogie: {fileID: 5842133367264076473, guid: 565849b45bc230542bc734d0b2f6c925,
     type: 3}
   ResetBogiesToDefaultButton: 0
   EngineDoorLeft: {fileID: 0}

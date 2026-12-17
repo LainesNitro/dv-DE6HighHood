@@ -110,6 +110,8 @@ public static class Main
 			new Vector3(1.5f, 0.5f, 0f), [], ["HandbrakeSmall (1)"]);
 		new ConfigControlMover("LocoDE6", "RearHandbrake",
 			new Vector3(-0.68f, 1.28f, -5.745f), [], ["HandbrakeSmall"]);
+
+		new ConfigBogieMover("LocoDE6", "FlexicoilBogies", 5.4f, -5.38f);
 	}
 
 	public static bool IsModActive(string modId)

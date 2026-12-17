@@ -50,7 +50,7 @@ public static class LMSCustomizationPlacementMeshesPatches
 
 // Patch a wrong item layer assignment in CarChanger
 [HarmonyPatch]
-public static class CollisionHolderPatches
+public static class ColliderHolderPatches
 {
 	private static MethodBase? Target => AccessTools.Method("CarChanger.Game.ColliderHolder:Apply");
 	private static bool Prepare() => Target != null;
