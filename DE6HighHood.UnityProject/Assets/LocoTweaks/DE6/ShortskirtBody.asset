@@ -10,17 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 1029736549, guid: b6e5ff4f80d0a724dbfb41cb3875a6bf, type: 3}
-  m_Name: SkirtlessBody
+  m_Name: ShortskirtBody
   m_EditorClassIdentifier: 
-  ModificationId: SkirtlessBody
+  ModificationId: ShortskirtBody
   ModificationName:
     Items:
     - Language: 0
-      Value: Skirtless Body
+      Value: Shortskirt Body
   IncompatibleModifications: []
   ForcePrefabReloadOnApply: 0
   _jsonName: "{\r\n  \"Items\": [\r\n    {\r\n      \"Language\": 0,\r\n      \"Value\":
-    \"Skirtless Body\"\r\n    }\r\n  ]\r\n}"
+    \"Shortskirt Body\"\r\n    }\r\n  ]\r\n}"
   BodyPrefab: {fileID: 3324020090950679589, guid: 3df6ef0c1397ede478320ee56ecdf656,
     type: 3}
   HideOriginalBody: 0

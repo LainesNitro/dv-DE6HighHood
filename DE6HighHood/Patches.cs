@@ -76,3 +76,24 @@ public static class ColliderHolderPatches
 		}
 	}
 }
+
+/// <summary>
+/// Skin Manager's ReapplyThemes re-assigns every TrainCarPaint material set's original material
+/// (ApplyAllCCLSubstitutions) on each run, which undoes the exploded materials that
+/// ExplosionModelHandler swapped in. Skip that step while the car is exploded.
+/// Patched by name, so there is no compile-time reference to Skin Manager.
+/// </summary>
+[HarmonyPatch]
+public static class SkinManagerExplosionPatch
+{
+	private static MethodBase? Target =>
+		AccessTools.Method("SkinManagerMod.Patches.TrainCarPaintPatches:ApplyAllCCLSubstitutions");
+
+	private static bool Prepare() => Target != null;
+
+	private static MethodBase TargetMethod() => Target!;
+
+	// Parameter name must match the original: ApplyAllCCLSubstitutions(TrainCar train, ...).
+	[HarmonyPrefix]
+	private static bool Prefix(TrainCar train) => !train.isExploded;
+}

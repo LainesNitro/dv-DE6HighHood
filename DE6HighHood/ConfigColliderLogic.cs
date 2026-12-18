@@ -65,7 +65,7 @@ public class ConfigColliderLogic
 			}
 		}
 	}
-
+	// TODO: Resolve NRF on car destroyed
 	private static void OnConfigUnapplied(ModelConfig config, GameObject car)
 	{
 		TrainCar trainCar = TrainCar.Resolve(car);

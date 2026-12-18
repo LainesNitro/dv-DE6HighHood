@@ -52,6 +52,39 @@ internal class ConfigBogieMover
 
 	private void MoveBogie(Bogie bogie, Vector3 newPosition)
 	{
+
+		float delta = newPosition.z - bogie.startingLocalPosition.z;
+		if (Mathf.Abs(delta) < 0.001f) return;
+
+		// Wake the car in case it has been put to sleep
+		bogie.Car.ForceOptimizationState(false, false);
+
+		// Change only Z, so current suspension sag and sideways offset are kept
+		bogie.startingLocalPosition.z = newPosition.z;
+
+		Vector3 position = bogie.transform.localPosition;
+		position.z = newPosition.z;
+		bogie.transform.localPosition = position;
+
+		// No physics yet (before Start) or derailed: SetupPhysics will build the joint later
+		if (bogie.rb == null) return;
+
+		//bogie.rb.position = position;
+		position = bogie.initialConnectedAnchor;
+		position.z = newPosition.z;
+		bogie.initialConnectedAnchor = position;
+
+		if (bogie.TryGetComponent(out ConfigurableJoint joint))
+		{
+			position = joint.connectedAnchor;
+			position.z = newPosition.z;
+			joint.connectedAnchor = position;
+		}
+
+		// Forget the old parking position, or FixedUpdate pulls the bogie back to it
+		bogie.PreventSlopePositionHolding();
+
+		/*
 		bogie.gameObject.SetActive(false);
 
 		bogie.startingLocalPosition = newPosition;
@@ -69,6 +102,7 @@ internal class ConfigBogieMover
 		joint.connectedAnchor = anchor;
 
 		bogie.gameObject.SetActive(true);
+	*/
 	}
 
 	private void OnConfigUnapplied(ModelConfig config, GameObject car)
