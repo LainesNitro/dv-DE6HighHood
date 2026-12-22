@@ -3,6 +3,7 @@ using HarmonyLib;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using UnityEngine;
@@ -67,6 +68,11 @@ public static class Main
 		{
 			var harmony = new Harmony(modEntry.Info.Id);
 			harmony.PatchAll(Assembly.GetExecutingAssembly());
+
+			string path = Path.Combine(modEntry.Path, "DE6HighHood.Common.dll");
+
+			Assembly.LoadFrom(path);
+
 		}
 		catch (Exception ex)
 		{
@@ -93,25 +99,25 @@ public static class Main
 			ConfigTextureHooks.Register();
 		}
 		new ConfigColliderLogic("LocoDE6", "LongHood");
-		new ConfigColliderLogic("LocoDE6", "HighHood");
+		new ConfigColliderLogic("LocoDE6", "LongHighHood");
 		new ConfigControlMover("LocoDE6", "LongHood",
 			new Vector3(0f, 0f, -0.9f), interiorTransformPaths, interactablesTransformPaths);
-		new ConfigControlMover("LocoDE6", "HighHood",
+		new ConfigControlMover("LocoDE6", "LongHighHood",
 			new Vector3(0f, 0f, -0.9f), interiorTransformPaths, interactablesTransformPaths);
 		new ConfigControlMover("LocoDE6", "LongHood",
 			new Vector3(1.5f, 0.5f, 0f), [], ["HandbrakeSmall (1)"]);
 		new ConfigControlMover("LocoDE6", "LongHood",
 			new Vector3(-0.68f, 1.28f, -5.745f), [], ["HandbrakeSmall"]);
-		new ConfigControlMover("LocoDE6", "HighHood",
+		new ConfigControlMover("LocoDE6", "LongHighHood",
 			new Vector3(1.5f, 0.5f, 0f), [], ["HandbrakeSmall (1)"]);
-		new ConfigControlMover("LocoDE6", "HighHood",
+		new ConfigControlMover("LocoDE6", "LongHighHood",
 			new Vector3(-0.68f, 1.28f, -5.745f), [], ["HandbrakeSmall"]);
 		new ConfigControlMover("LocoDE6", "RearHandbrake",
 			new Vector3(1.5f, 0.5f, 0f), [], ["HandbrakeSmall (1)"]);
 		new ConfigControlMover("LocoDE6", "RearHandbrake",
 			new Vector3(-0.68f, 1.28f, -5.745f), [], ["HandbrakeSmall"]);
 
-		new ConfigBogieMover("LocoDE6", "FlexicoilBogies", 5.5f, -5.48f);
+		new ConfigBogieMover("LocoDE6", "FlexicoilBogies", 5.55f, -5.53f);
 	}
 
 	public static bool IsModActive(string modId)
