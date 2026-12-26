@@ -98,15 +98,18 @@ public static class Main
 		{
 			ConfigTextureHooks.Register();
 		}
-		new ConfigColliderLogic("LocoDE6", "LongHood");
+
+		ComponentProcessor.Register();
+
+		new ConfigColliderLogic("LocoDE6", "LongLowHood");
 		new ConfigColliderLogic("LocoDE6", "LongHighHood");
-		new ConfigControlMover("LocoDE6", "LongHood",
+		new ConfigControlMover("LocoDE6", "LongLowHood",
 			new Vector3(0f, 0f, -0.9f), interiorTransformPaths, interactablesTransformPaths);
 		new ConfigControlMover("LocoDE6", "LongHighHood",
 			new Vector3(0f, 0f, -0.9f), interiorTransformPaths, interactablesTransformPaths);
-		new ConfigControlMover("LocoDE6", "LongHood",
+		new ConfigControlMover("LocoDE6", "LongLowHood",
 			new Vector3(1.5f, 0.5f, 0f), [], ["HandbrakeSmall (1)"]);
-		new ConfigControlMover("LocoDE6", "LongHood",
+		new ConfigControlMover("LocoDE6", "LongLowHood",
 			new Vector3(-0.68f, 1.28f, -5.745f), [], ["HandbrakeSmall"]);
 		new ConfigControlMover("LocoDE6", "LongHighHood",
 			new Vector3(1.5f, 0.5f, 0f), [], ["HandbrakeSmall (1)"]);

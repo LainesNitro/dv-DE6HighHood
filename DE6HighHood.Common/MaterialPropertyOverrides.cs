@@ -1,5 +1,9 @@
+using CarChanger.Common;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using static CarChanger.Common.Components.PaintMaterial;
 
 namespace DE6HighHood.Common;
 
@@ -9,96 +13,165 @@ namespace DE6HighHood.Common;
 /// explosions, UseDefaultMaterial...) and never touches the shared material asset.
 /// </summary>
 [AddComponentMenu("DE6 High Hood/Material Property Overrides")]
-[DisallowMultipleComponent]
-[RequireComponent(typeof(Renderer))]
 public class MaterialPropertyOverrides : MonoBehaviour
 {
-	public enum PropertyType
+	public FloatEntry[] FloatEntries = [];
+	public TextureEntry[] TextureEntries = [];
+	public ColorEntry[] ColorEntries = [];
+	public VectorEntry[] VectorEntries = [];
+
+	public enum MapType
 	{
-		Color,
-		Float,
-		Vector,
-		Texture
+		None,
+		Metallic,
+		Smoothness
+	}
+	public MapType UseOriginalMap = MapType.None;
+
+	public bool UseForPaint = false;
+	[EnableIf(nameof(UseForPaint))]
+	public TargetArea Area = TargetArea.Exterior;
+	[EnableIf(nameof(UseForPaint))]
+	public string[] Paints = [];
+
+	public Renderer[] AffectedRenderers = [];
+	[Button(nameof(SetupRenderers), "Auto Setup Renderers"), SerializeField]
+	private bool _setRenderers;
+
+	private void SetupRenderers()
+	{
+		AffectedRenderers = GetComponentsInChildren<Renderer>();
 	}
 
-	[Serializable]
-	public class Entry
-	{
-		[Tooltip("Shader property name, for example _Color or _EmissionColor.")]
-		public string Name = "_Color";
-		public PropertyType Type = PropertyType.Color;
-
-		[ColorUsage(true, true)]
-		public Color Color = Color.white;
-		public float Float = 0.0f;
-		public Vector4 Vector = Vector4.zero;
-		public Texture Texture = null!;
-	}
-
-	[Tooltip("Material slot of the renderer to affect. -1 affects every slot.")]
-	public int MaterialIndex = -1;
-	public Entry[] Entries = [];
-
-	private Renderer _renderer;
 	private MaterialPropertyBlock _block;
 
-	private void OnEnable()
-	{
-		Apply();
-	}
+	// Flattened entries into arrays to get around Unity's serialization bug
+	[SerializeField, HideInInspector] private MaterialFloats[] _floatNames = [];
+	[SerializeField, HideInInspector] private float[] _floats = [];
+	[SerializeField, HideInInspector] private MaterialTextures[] _textureNames = [];
+	[SerializeField, HideInInspector] private Texture[] _textures = [];
+	[SerializeField, HideInInspector] private MaterialColors[] _colorNames = [];
+	[SerializeField, HideInInspector] private Color[] _colors = [];
+	[SerializeField, HideInInspector] private MaterialVectors[] _vectorNames = [];
+	[SerializeField, HideInInspector] private Vector4[] _vectors = [];
+	private static Dictionary<(Texture, Texture), Texture2D> TextureCache { get; } = [];
 
 	public void Apply()
 	{
-		if (_renderer == null)
+		RestoreEntries();
+
+		_block ??= new MaterialPropertyBlock();
+
+		foreach (var renderer in AffectedRenderers)
 		{
-			_renderer = GetComponent<Renderer>();
-
-			if (_renderer == null) return;
-		}
-
-		if (_block == null)
-		{
-			_block = new MaterialPropertyBlock();
-		}
-
-		int slots = _renderer.sharedMaterials.Length;
-
-		for (int i = 0; i < slots; i++)
-		{
-			if (MaterialIndex >= 0 && MaterialIndex != i) continue;
-
-			// Start from what the renderer already has so other overrides aren't wiped.
-			_renderer.GetPropertyBlock(_block, i);
-
-			foreach (var entry in Entries)
+			for (int i = 0; i < renderer.sharedMaterials.Length; i++)
 			{
-				Set(_block, entry);
-			}
+				renderer.GetPropertyBlock(_block, i);
+				foreach(var entry in FloatEntries)
+				{
+					_block.SetFloat(entry.Name.ToString(), entry.Value);
+				}
+				foreach (var entry in TextureEntries)
+				{
+					if (entry.Value == null) continue;
 
-			_renderer.SetPropertyBlock(_block, i);
+					if (entry.Name.ToString() == "_MetallicGlossMap"
+						&& UseOriginalMap != MapType.None)
+					{
+						var original = renderer.sharedMaterials[i].GetTexture("_MetallicGlossMap");
+
+						if (original != null)
+						{
+							var combined = UseOriginalMap == MapType.Metallic
+								? Combine(original, entry.Value)
+								: Combine(entry.Value, original);
+
+							_block.SetTexture("_MetallicGlossMap", combined);
+							continue;
+						}
+					}
+					_block.SetTexture(entry.Name.ToString(), entry.Value);
+				}
+				foreach (var entry in ColorEntries)
+				{
+					_block.SetColor(entry.Name.ToString(), entry.Value);
+				}
+				foreach (var entry in VectorEntries)
+				{
+					_block.SetVector(entry.Name.ToString(), entry.Value);
+				}
+				renderer.SetPropertyBlock(_block, i);
+			}
 		}
 	}
-
-	private static void Set(MaterialPropertyBlock block, Entry entry)
+	
+	// Combines metallic and gloss maps into one
+	public static Texture2D Combine(Texture metallic, Texture gloss)
 	{
-		if (string.IsNullOrEmpty(entry.Name)) return;
+		if (TextureCache.TryGetValue((metallic, gloss), out var result)) return result;
 
-		int id = Shader.PropertyToID(entry.Name);
+		int width = Mathf.Max(metallic.width, gloss.width);
+		int height = Mathf.Max(metallic.height, gloss.height);
 
-		switch (entry.Type)
+		result = Read(metallic, width, height);
+		Texture2D glossCopy = Read(gloss, width, height);
+
+		var pixels = result.GetPixels32();
+		var glossPixels = glossCopy.GetPixels32();
+
+		for (int i = 0; i < pixels.Length; i++)
 		{
-			case PropertyType.Color:
-				block.SetColor(id, entry.Color);
-				break;
-			case PropertyType.Float:
-				block.SetFloat(id, entry.Float);
-				break;
-			case PropertyType.Vector:
-				block.SetVector(id, entry.Vector);
-				break;
-			case PropertyType.Texture:
-				if (entry.Texture != null) block.SetTexture(id, entry.Texture);
-				break;
+			pixels[i].a = glossPixels[i].a;
 		}
+
+		result.SetPixels32(pixels);
+		result.Apply(true, true);
+		UnityEngine.Object.Destroy(glossCopy);
+
+		return TextureCache[(metallic, gloss)] = result;
+	}
+
+	// Copies through a RenderTexture, so the source doesn't need Read/Write enabled.
+	private static Texture2D Read(Texture source, int width, int height)
+	{
+		var rt = RenderTexture.GetTemporary(width, height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
+		var previous = RenderTexture.active;
+		Graphics.Blit(source, rt);
+		RenderTexture.active = rt;
+
+		var copy = new Texture2D(width, height, TextureFormat.RGBA32, true, true);
+		copy.ReadPixels(new Rect(0, 0, width, height), 0, 0);
+		copy.Apply();
+
+		RenderTexture.active = previous;
+		RenderTexture.ReleaseTemporary(rt);
+		return copy;
+	}
+
+	// Only runs in the editor
+	private void OnValidate()
+	{
+		if (TextureEntries.Length > 9) Array.Resize(ref TextureEntries, 9);
+		if (ColorEntries.Length > 2) Array.Resize(ref ColorEntries, 2);
+		if (VectorEntries.Length > 2) Array.Resize(ref VectorEntries, 2);
+
+		_floatNames = Array.ConvertAll(FloatEntries, e => e.Name);
+		_floats = Array.ConvertAll(FloatEntries, e => e.Value);
+
+		_textureNames = Array.ConvertAll(TextureEntries, e => e.Name);
+		_textures = Array.ConvertAll(TextureEntries, e => e.Value);
+
+		_colorNames = Array.ConvertAll(ColorEntries, e => e.Name);
+		_colors = Array.ConvertAll(ColorEntries, e => e.Value);
+
+		_vectorNames = Array.ConvertAll(VectorEntries, e => e.Name);
+		_vectors = Array.ConvertAll(VectorEntries, e => e.Value);
+	}
+	private void RestoreEntries()
+	{
+		FloatEntries = _floatNames.Zip(_floats, (n, v) => new FloatEntry { Name = n, Value = v }).ToArray();
+		TextureEntries = _textureNames.Zip(_textures, (n, v) => new TextureEntry { Name = n, Value = v }).ToArray();
+		ColorEntries = _colorNames.Zip(_colors, (n, v) => new ColorEntry { Name = n, Value = v }).ToArray();
+		VectorEntries = _vectorNames.Zip(_vectors, (n, v) => new VectorEntry { Name = n, Value = v }).ToArray();
 	}
 }

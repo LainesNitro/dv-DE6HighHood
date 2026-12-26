@@ -5263,6 +5263,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8397932698415697494}
   - component: {fileID: 3403776434036419898}
+  - component: {fileID: 1415564117633427346}
   m_Layer: 0
   m_Name: de6_bogies_modified_4.14m_front
   m_TagString: Untagged
@@ -5343,3 +5344,54 @@ LODGroup:
     renderers:
     - renderer: {fileID: 7258700611807147376}
   m_Enabled: 1
+--- !u!114 &1415564117633427346
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9205537851180373228}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1197084667, guid: 395474e8134b74f4484b5b498d2eae4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  FloatEntries:
+  - Name: 0
+    Value: 0.2
+  TextureEntries: []
+  ColorEntries: []
+  VectorEntries: []
+  UseOriginalMap: 0
+  UseForPaint: 0
+  Area: 0
+  Paints: []
+  AffectedRenderers:
+  - {fileID: 4808729103926831692}
+  - {fileID: 8176396059495641168}
+  - {fileID: 7415964055624842120}
+  - {fileID: 4092637627687269894}
+  - {fileID: 2634902150003889751}
+  - {fileID: 9082615217929227866}
+  - {fileID: 957589437840618399}
+  - {fileID: 1424432821971703361}
+  - {fileID: 1467154738893126846}
+  - {fileID: 933934411856641097}
+  - {fileID: 8261111688569722445}
+  - {fileID: 7634225370744545452}
+  - {fileID: 3967201158919351283}
+  - {fileID: 3381091121313335205}
+  - {fileID: 3805248655213119536}
+  - {fileID: 995047149415348480}
+  - {fileID: 4150996454442259423}
+  - {fileID: 1079438809690698787}
+  _setRenderers: 0
+  _floatNames: 00000000
+  _floats:
+  - 0.2
+  _textureNames: 
+  _textures: []
+  _colorNames: 
+  _colors: []
+  _vectorNames: 
+  _vectors: []

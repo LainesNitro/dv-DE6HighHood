@@ -944,7 +944,7 @@ GameObject:
   - component: {fileID: 3402835363076272860}
   - component: {fileID: 330107358674830486}
   m_Layer: 0
-  m_Name: long_nose_walkable
+  m_Name: long_low_hood_walkable
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

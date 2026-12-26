@@ -13,6 +13,7 @@
 		<Reference Include="UnityEngine" />
 		<Reference Include="UnityEngine.CoreModule" />
 		<Reference Include="UnityEngine.PhysicsModule" />
+		<Reference Include="CarChanger.Common" />
 	</ItemGroup>
 
 	<ItemGroup>
